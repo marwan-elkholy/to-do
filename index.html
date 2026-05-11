@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FFF8F2;
+  --warm:#FFF2E8;
+  --peach:#FFCFAF;
+  --coral:#FF8C5A;
+  --coral-deep:#E0663A;
+  --amber:#FFB347;
+  --amber-deep:#C8860E;
+  --sage:#A8C5A0;
+  --sage-deep:#5A8A50;
+  --lavender:#C5BEED;
+  --lavender-deep:#7B6FCC;
+  --text:#2D1F16;
+  --text-muted:#8B6F5E;
+  --text-light:#B89080;
+  --border:#EDD5C0;
+  --card:#FFFAF6;
+  --shadow:0 2px 16px rgba(180,100,50,0.08);
+  --shadow-hover:0 6px 28px rgba(180,100,50,0.16);
+  --r:16px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;padding:0 0 60px}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,#FF8C5A 0%,#FFB347 100%);padding:28px 24px 80px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.12)}
+.header::after{content:'';position:absolute;bottom:-60px;left:20%;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.07)}
+.header-inner{position:relative;z-index:1;max-width:900px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.header h1{font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,32px);font-weight:600;color:#fff;line-height:1.2}
+.header h1 span{display:block;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;letter-spacing:0.06em;color:rgba(255,255,255,0.8);margin-bottom:4px;text-transform:uppercase}
+.header-date{font-size:12px;color:rgba(255,255,255,0.75);font-weight:300;margin-top:4px}
+.header-stats{display:flex;gap:12px}
+.hstat{background:rgba(255,255,255,0.2);border-radius:12px;padding:10px 16px;text-align:center;backdrop-filter:blur(8px)}
+.hstat-n{font-size:20px;font-weight:600;color:#fff}
+.hstat-l{font-size:10px;color:rgba(255,255,255,0.8);letter-spacing:0.05em;text-transform:uppercase}
+
+/* MAIN */
+.main{max-width:900px;margin:-48px auto 0;padding:0 16px;position:relative;z-index:2}
+
+/* TABS */
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:50px;padding:5px;margin-bottom:20px;box-shadow:var(--shadow)}
+.tab{flex:1;padding:9px 16px;border-radius:50px;border:none;background:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--text-muted);transition:all 0.25s;white-space:nowrap;text-align:center}
+.tab.active{background:linear-gradient(135deg,var(--coral),var(--amber));color:#fff;box-shadow:0 3px 12px rgba(255,100,50,0.3)}
+.tab:hover:not(.active){background:var(--warm);color:var(--text)}
+
+/* SECTIONS */
+.section{display:none;animation:fadeUp 0.35s ease both}
+.section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-bottom:16px;transition:box-shadow 0.2s}
+.card:hover{box-shadow:var(--shadow-hover)}
+.card-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:500;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card-title .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-coral{background:var(--coral)}
+.dot-amber{background:var(--amber-deep)}
+.dot-sage{background:var(--sage-deep)}
+.dot-lavender{background:var(--lavender-deep)}
+
+/* INPUT ROW */
+.input-row{display:flex;gap:8px;margin-bottom:16px}
+.input-row input,.input-row select,.input-row textarea{flex:1;border:1.5px solid var(--border);border-radius:12px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:14px;background:#fff;color:var(--text);outline:none;transition:border-color 0.2s}
+.input-row input:focus,.input-row select:focus,.input-row textarea:focus{border-color:var(--coral)}
+.btn{padding:10px 18px;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.btn-primary{background:linear-gradient(135deg,var(--coral),var(--amber));color:#fff;box-shadow:0 3px 10px rgba(255,100,50,0.25)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 5px 16px rgba(255,100,50,0.35)}
+.btn-primary:active{transform:translateY(0)}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:8px}
+.btn-ghost{background:var(--warm);color:var(--text-muted);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--peach);color:var(--text)}
+
+/* TODO */
+.todo-item{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--warm);transition:opacity 0.3s;position:relative}
+.todo-item:last-child{border-bottom:none;padding-bottom:0}
+.todo-cb{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;margin-top:2px;background:#fff}
+.todo-cb.checked{background:var(--sage);border-color:var(--sage-deep)}
+.todo-cb.checked::after{content:'✓';font-size:10px;color:#fff;font-weight:700}
+.todo-text{flex:1;min-width:0}
+.todo-label{font-size:14px;font-weight:400;line-height:1.45;word-break:break-word;transition:all 0.3s}
+.todo-item.done .todo-label{text-decoration:line-through;color:var(--text-light)}
+.todo-meta{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+.tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:0.04em;text-transform:uppercase}
+.tag-high{background:#FFE5D9;color:#B5400E}
+.tag-med{background:#FFF3CD;color:#8A6200}
+.tag-low{background:#DDF3E4;color:#2D6A4F}
+.tag-personal{background:#EDE9FE;color:#5B21B6}
+.tag-work{background:#DBEAFE;color:#1E3A8A}
+.tag-health{background:#D1FAE5;color:#065F46}
+.todo-del{opacity:0;background:none;border:none;cursor:pointer;color:var(--text-light);font-size:16px;padding:2px 6px;border-radius:6px;transition:all 0.2s;flex-shrink:0;line-height:1}
+.todo-item:hover .todo-del{opacity:1}
+.todo-del:hover{background:var(--warm);color:#E0663A}
+.todo-edit-input{font-size:14px;font-family:'DM Sans',sans-serif;border:none;outline:none;background:var(--warm);border-radius:6px;padding:2px 6px;flex:1;color:var(--text)}
+
+/* HABITS */
+.habit-item{padding:14px 0;border-bottom:1px solid var(--warm)}
+.habit-item:last-child{border-bottom:none}
+.habit-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.habit-name{font-size:14px;font-weight:500;flex:1}
+.habit-streak{font-size:11px;color:var(--coral);font-weight:600;background:#FFF0E8;padding:3px 8px;border-radius:20px}
+.habit-days{display:flex;gap:5px;flex-wrap:wrap}
+.habit-day{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--text-muted);background:#fff;transition:all 0.2s;flex-shrink:0}
+.habit-day.checked{background:linear-gradient(135deg,var(--coral),var(--amber));border-color:transparent;color:#fff;transform:scale(1.08)}
+.habit-day:hover:not(.checked){background:var(--peach);border-color:var(--coral)}
+.habit-progress{height:4px;background:var(--border);border-radius:4px;margin-top:8px;overflow:hidden}
+.habit-bar{height:100%;background:linear-gradient(90deg,var(--coral),var(--amber));border-radius:4px;transition:width 0.5s ease}
+.habit-del{background:none;border:none;cursor:pointer;color:var(--text-light);font-size:14px;padding:3px 6px;border-radius:6px;opacity:0;transition:all 0.2s}
+.habit-header:hover .habit-del{opacity:1}
+.habit-del:hover{background:var(--warm);color:#E0663A}
+
+/* NOTES */
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.note-card{border-radius:14px;padding:14px;cursor:pointer;position:relative;min-height:100px;transition:all 0.25s;border:1.5px solid transparent}
+.note-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.note-card.editing{border-color:var(--coral)}
+.note-card-inner{outline:none}
+.note-title{font-family:'Playfair Display',serif;font-size:14px;font-weight:500;margin-bottom:6px;min-height:20px}
+.note-body{font-size:12px;line-height:1.6;color:rgba(0,0,0,0.65);min-height:40px;white-space:pre-wrap;word-break:break-word}
+.note-del{position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.08);border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;line-height:1}
+.note-card:hover .note-del{opacity:1}
+.note-del:hover{background:rgba(0,0,0,0.2)}
+.note-new{background:var(--warm);border:1.5px dashed var(--border);border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;min-height:100px;gap:8px;font-size:13px;color:var(--text-muted);transition:all 0.2s}
+.note-new:hover{background:var(--peach);border-color:var(--coral);color:var(--text)}
+.note-ts{font-size:10px;color:rgba(0,0,0,0.35);margin-top:8px}
+
+/* COLORS */
+.nc-0{background:#FFF8F0}
+.nc-1{background:#FFF0F5}
+.nc-2{background:#F0F8FF}
+.nc-3{background:#F0FFF4}
+.nc-4{background:#FEFCE8}
+.nc-5{background:#F5F0FF}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:36px 16px;color:var(--text-light)}
+.empty-icon{font-size:36px;margin-bottom:10px;opacity:0.4}
+.empty p{font-size:14px}
+
+/* FILTER BAR */
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filter-btn{padding:5px 14px;border:1.5px solid var(--border);background:#fff;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;color:var(--text-muted);transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.filter-btn.active{background:var(--warm);border-color:var(--coral);color:var(--coral)}
+
+/* ADD FORM */
+.add-form{background:var(--warm);border-radius:14px;padding:14px;margin-bottom:16px;border:1.5px solid var(--border)}
+.add-form .form-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.add-form .form-row:last-child{margin-bottom:0}
+.add-form select,.add-form input{border:1.5px solid var(--border);border-radius:10px;padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;background:#fff;color:var(--text);outline:none;transition:border-color 0.2s}
+.add-form select:focus,.add-form input:focus{border-color:var(--coral)}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .header{padding:22px 16px 70px}
+  .header-stats{gap:8px}
+  .hstat{padding:8px 12px}
+  .main{padding:0 10px}
+  .tabs{gap:4px;padding:4px}
+  .tab{padding:8px 10px;font-size:12px}
+  .habit-days{gap:4px}
+  .habit-day{width:28px;height:28px;font-size:9px}
+}
+
+/* ANIMATIONS */
+.todo-item{transition:opacity 0.35s,transform 0.35s,max-height 0.4s}
+.todo-item.removing{opacity:0;transform:translateX(20px);max-height:0;overflow:hidden;padding:0;margin:0}
+@keyframes popIn{0%{opacity:0;transform:scale(0.9)}100%{opacity:1;transform:scale(1)}}
+.pop-in{animation:popIn 0.25s ease both}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--peach);border-radius:3px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <h1><span>your daily</span>Playground ✦</h1>
+      <div class="header-date" id="hdate"></div>
+    </div>
+    <div class="header-stats">
+      <div class="hstat"><div class="hstat-n" id="stat-tasks">0</div><div class="hstat-l">done</div></div>
+      <div class="hstat"><div class="hstat-n" id="stat-habits">0</div><div class="hstat-l">streaks</div></div>
+      <div class="hstat"><div class="hstat-n" id="stat-notes">0</div><div class="hstat-l">notes</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('tasks',this)">✓ Tasks</button>
+    <button class="tab" onclick="switchTab('habits',this)">◉ Habits</button>
+    <button class="tab" onclick="switchTab('notes',this)">✎ Notes</button>
+  </div>
+
+  <!-- TASKS -->
+  <div class="section active" id="sec-tasks">
+    <div class="card">
+      <div class="add-form" id="task-form-wrap">
+        <div class="form-row">
+          <input id="task-input" type="text" placeholder="What needs to get done?" style="flex:1;min-width:120px" onkeydown="if(event.key==='Enter')addTask()"/>
+        </div>
+        <div class="form-row">
+          <select id="task-priority" style="flex:1">
+            <option value="low">🟢 Low priority</option>
+            <option value="med" selected>🟡 Medium priority</option>
+            <option value="high">🔴 High priority</option>
+          </select>
+          <select id="task-tag" style="flex:1">
+            <option value="">No tag</option>
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="health">Health</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="addTask()">+ Add</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterTasks('all',this)">All</button>
+        <button class="filter-btn" onclick="filterTasks('active',this)">Active</button>
+        <button class="filter-btn" onclick="filterTasks('done',this)">Done</button>
+        <button class="filter-btn" onclick="filterTasks('high',this)">🔴 High</button>
+      </div>
+      <div id="task-list"></div>
+    </div>
+  </div>
+
+  <!-- HABITS -->
+  <div class="section" id="sec-habits">
+    <div class="card">
+      <div class="add-form">
+        <div class="form-row">
+          <input id="habit-input" type="text" placeholder="New habit (e.g. Morning run, Read 20 min)" style="flex:1" onkeydown="if(event.key==='Enter')addHabit()"/>
+          <button class="btn btn-primary btn-sm" onclick="addHabit()">+ Add</button>
+        </div>
+      </div>
+      <div id="habit-list"></div>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="section" id="sec-notes">
+    <div class="card">
+      <div class="card-title"><span class="dot dot-lavender"></span>Quick Notes</div>
+      <div class="notes-grid" id="notes-grid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DAYS=['S','M','T','W','T','F','S'];
+const today=new Date();
+const todayIdx=today.getDay();
+const NOTE_COLORS=['nc-0','nc-1','nc-2','nc-3','nc-4','nc-5'];
+
+// DATE
+document.getElementById('hdate').textContent=today.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+
+// STATE
+let state={tasks:[],habits:[],notes:[]};
+let taskFilter='all';
+
+function save(){try{localStorage.setItem('playground_v2',JSON.stringify(state))}catch(e){}}
+function load(){try{const d=localStorage.getItem('playground_v2');if(d)state=JSON.parse(d)}catch(e){}}
+load();
+
+// STATS
+function updateStats(){
+  document.getElementById('stat-tasks').textContent=state.tasks.filter(t=>t.done).length;
+  const maxStreak=state.habits.reduce((m,h)=>Math.max(m,calcStreak(h)),0);
+  document.getElementById('stat-habits').textContent=maxStreak;
+  document.getElementById('stat-notes').textContent=state.notes.length;
+}
+
+// TABS
+function switchTab(tab,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('sec-'+tab).classList.add('active');
+  el.classList.add('active');
+}
+
+// ---- TASKS ----
+function addTask(){
+  const inp=document.getElementById('task-input');
+  const txt=inp.value.trim();
+  if(!txt)return;
+  const task={id:Date.now(),text:txt,done:false,priority:document.getElementById('task-priority').value,tag:document.getElementById('task-tag').value,created:Date.now()};
+  state.tasks.unshift(task);
+  inp.value='';
+  save();renderTasks();updateStats();
+}
+
+function filterTasks(f,el){
+  taskFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderTasks();
+}
+
+function getFilteredTasks(){
+  return state.tasks.filter(t=>{
+    if(taskFilter==='active')return!t.done;
+    if(taskFilter==='done')return t.done;
+    if(taskFilter==='high')return t.priority==='high'&&!t.done;
+    return true;
+  });
+}
+
+function toggleTask(id){
+  const t=state.tasks.find(t=>t.id===id);
+  if(t){t.done=!t.done;save();renderTasks();updateStats();}
+}
+
+function deleteTask(id){
+  const el=document.querySelector(`[data-tid="${id}"]`);
+  if(el){el.classList.add('removing');setTimeout(()=>{state.tasks=state.tasks.filter(t=>t.id!==id);save();renderTasks();updateStats();},350);}
+}
+
+function startEdit(id){
+  const t=state.tasks.find(t=>t.id===id);
+  if(!t)return;
+  const lbl=document.querySelector(`[data-tid="${id}"] .todo-label`);
+  if(!lbl)return;
+  const inp=document.createElement('input');
+  inp.className='todo-edit-input';inp.value=t.text;
+  lbl.replaceWith(inp);inp.focus();inp.select();
+  function finish(){t.text=inp.value.trim()||t.text;save();renderTasks();}
+  inp.onblur=finish;inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();if(e.key==='Escape'){inp.value=t.text;inp.blur();}};
+}
+
+function renderTasks(){
+  const list=document.getElementById('task-list');
+  const tasks=getFilteredTasks();
+  if(!tasks.length){list.innerHTML=`<div class="empty"><div class="empty-icon">✓</div><p>${taskFilter==='done'?'No completed tasks yet.':taskFilter==='high'?'No high priority tasks!':'Add your first task above!'}</p></div>`;return;}
+  list.innerHTML=tasks.map(t=>`
+    <div class="todo-item${t.done?' done':''}" data-tid="${t.id}">
+      <div class="todo-cb${t.done?' checked':''}" onclick="toggleTask(${t.id})"></div>
+      <div class="todo-text">
+        <div class="todo-label" ondblclick="startEdit(${t.id})">${esc(t.text)}</div>
+        <div class="todo-meta">
+          <span class="tag tag-${t.priority}">${t.priority==='high'?'High':t.priority==='med'?'Medium':'Low'}</span>
+          ${t.tag?`<span class="tag tag-${t.tag}">${t.tag}</span>`:''}
+        </div>
+      </div>
+      <button class="todo-del" onclick="deleteTask(${t.id})" title="Delete">✕</button>
+    </div>`).join('');
+}
+
+// ---- HABITS ----
+function getWeekDays(){
+  const days=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date(today);d.setDate(today.getDate()-i);
+    days.push({label:DAYS[d.getDay()],key:d.toISOString().split('T')[0]});
+  }
+  return days;
+}
+
+function addHabit(){
+  const inp=document.getElementById('habit-input');
+  const txt=inp.value.trim();
+  if(!txt)return;
+  state.habits.push({id:Date.now(),name:txt,checks:{}});
+  inp.value='';save();renderHabits();updateStats();
+}
+
+function toggleHabit(id,key){
+  const h=state.habits.find(h=>h.id===id);
+  if(!h)return;
+  h.checks[key]=!h.checks[key];
+  save();renderHabits();updateStats();
+}
+
+function deleteHabit(id){
+  state.habits=state.habits.filter(h=>h.id!==id);
+  save();renderHabits();updateStats();
+}
+
+function calcStreak(h){
+  let streak=0;
+  const d=new Date(today);
+  while(true){
+    const k=d.toISOString().split('T')[0];
+    if(!h.checks[k])break;
+    streak++;d.setDate(d.getDate()-1);
+  }
+  return streak;
+}
+
+function renderHabits(){
+  const list=document.getElementById('habit-list');
+  const week=getWeekDays();
+  if(!state.habits.length){list.innerHTML=`<div class="empty"><div class="empty-icon">◉</div><p>Add a habit to track daily progress!</p></div>`;return;}
+  list.innerHTML=state.habits.map(h=>{
+    const done=week.filter(d=>h.checks[d.key]).length;
+    const pct=Math.round(done/7*100);
+    const streak=calcStreak(h);
+    return`<div class="habit-item pop-in">
+      <div class="habit-header">
+        <span class="habit-name">${esc(h.name)}</span>
+        ${streak>0?`<span class="habit-streak">🔥 ${streak} day${streak!==1?'s':''}</span>`:''}
+        <button class="habit-del" onclick="deleteHabit(${h.id})" title="Delete">✕</button>
+      </div>
+      <div class="habit-days">
+        ${week.map(d=>`<div class="habit-day${h.checks[d.key]?' checked':''}" onclick="toggleHabit(${h.id},'${d.key}')" title="${d.key}">${d.label}</div>`).join('')}
+      </div>
+      <div class="habit-progress"><div class="habit-bar" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+// ---- NOTES ----
+function addNote(){
+  const colorIdx=Math.floor(Math.random()*NOTE_COLORS.length);
+  const note={id:Date.now(),title:'',body:'',color:colorIdx,updated:Date.now()};
+  state.notes.unshift(note);save();renderNotes();
+  setTimeout(()=>{
+    const el=document.querySelector(`[data-nid="${note.id}"] .note-title`);
+    if(el){el.focus();}
+  },50);
+}
+
+function deleteNote(id){
+  state.notes=state.notes.filter(n=>n.id!==id);
+  save();renderNotes();updateStats();
+}
+
+function updateNote(id,field,val){
+  const n=state.notes.find(n=>n.id===id);
+  if(n){n[field]=val;n.updated=Date.now();save();updateStats();}
+}
+
+function renderNotes(){
+  const grid=document.getElementById('notes-grid');
+  grid.innerHTML=state.notes.map(n=>`
+    <div class="note-card ${NOTE_COLORS[n.color]||'nc-0'} pop-in" data-nid="${n.id}">
+      <button class="note-del" onclick="deleteNote(${n.id})" title="Delete">✕</button>
+      <div contenteditable="true" class="note-title" data-field="title" placeholder="Title…" onblur="updateNote(${n.id},'title',this.textContent.trim())">${esc(n.title)}</div>
+      <div contenteditable="true" class="note-body" data-field="body" placeholder="Write something…" onblur="updateNote(${n.id},'body',this.textContent.trim())">${esc(n.body)}</div>
+      <div class="note-ts">${fmtDate(n.updated)}</div>
+    </div>`).join('')
+  +`<div class="note-new" onclick="addNote()"><span style="font-size:22px;color:var(--coral)">+</span>New Note</div>`;
+}
+
+// UTILS
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmtDate(ts){const d=new Date(ts);return d.toLocaleDateString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});}
+
+// INIT
+renderTasks();renderHabits();renderNotes();updateStats();
+
+// Placeholder support for contenteditable
+document.addEventListener('focusin',e=>{
+  if(e.target.hasAttribute('data-field')&&!e.target.textContent.trim())e.target.classList.add('focused');
+});
+document.addEventListener('focusout',e=>{
+  if(e.target.hasAttribute('data-field'))e.target.classList.remove('focused');
+});
+</script>
+</body>
+</html>
